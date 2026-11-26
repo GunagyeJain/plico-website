@@ -1,0 +1,6 @@
+api/*.test.mjs
+.env*
+.vercel
+.claude
+dev-server.mjs
+README.md

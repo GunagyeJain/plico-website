@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="terracotta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plico, notes for Windows</title>
+<meta name="description" content="Plico is a fast, private notes app for Windows. Press Ctrl+Shift+Space in any app, type, press Enter, and it's saved on your laptop as a plain file. No account, no cloud.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plico, notes for Windows">
+<meta property="og:description" content="Press Ctrl+Shift+Space in any app, type, press Enter. Saved on your laptop as a plain file. No account, no cloud.">
+<meta property="og:image" content="https://getplico.vercel.app/img/app-light.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var d=document.documentElement,t,a;try{t=localStorage.getItem('plico-theme');a=localStorage.getItem('plico-accent')}catch(e){}
+d.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(/^(terracotta|gold|ink|moss|cognac)$/.test(a))d.dataset.accent=a;d.classList.add('js')})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/home.css">
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to the page</a>
+
+<svg class="sr" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></symbol>
+  <symbol id="i-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></symbol>
+  <symbol id="i-bigfile" viewBox="0 0 48 56"><path class="f-page" d="M6 2h24l12 12v36a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z"/><path class="f-fold" d="M30 2v8a4 4 0 0 0 4 4h8"/><path class="f-ink" d="M11 26h22M11 33h22M11 40h14"/></symbol>
+  <symbol id="i-bigfolder" viewBox="0 0 60 48"><path class="d-body" d="M2 8a4 4 0 0 1 4-4h14l6 6h28a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path class="d-edge" d="M2 18h56"/></symbol>
+</svg>
+
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <nav aria-label="Sections">
+      <a class="nav-home" href="#top">Plico</a>
+      <a href="#features">Features</a>
+      <a href="#private">Privacy</a>
+      <a href="#price">Price</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <a class="bar-logo" href="#top" aria-label="Plico, back to the top"><img src="/icon.svg" alt="" width="26" height="26"></a>
+    <div class="bar-right">
+      <span class="clock js-on" id="clock" aria-hidden="true"></span>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch between light and dark">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="get" href="/download">Get Plico</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1. the desktop: what it is, how to get it, and the box itself -->
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="scatter" aria-hidden="true">
+      <div class="win s-note">
+        <div class="win-bar"><span class="tab">Goa trip.md</span><span class="ctl"><i></i><i></i><i></i></span></div>
+        <div class="s-pad">
+          <p class="n-h2">Pack</p>
+          <ul class="checks">
+            <li class="done"><i class="box"><svg><use href="#i-check"/></svg></i><span>Charger</span></li>
+            <li class="done"><i class="box"><svg><use href="#i-check"/></svg></i><span>Sunscreen</span></li>
+            <li><i class="box"></i><span>Goggles</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="icon s-file1"><svg><use href="#i-bigfile"/></svg><span>Groceries.md</span></div>
+      <div class="s-tag">#travel</div>
+      <div class="icon s-folder"><svg><use href="#i-bigfolder"/></svg><span>Documents\Plico</span></div>
+      <div class="win s-shot">
+        <div class="win-bar"><span class="tab">Plico</span><span class="ctl"><i></i><i></i><i></i></span></div>
+        <img class="shot-light" src="/img/app-light.png" alt="" width="2560" height="1600" loading="lazy" decoding="async">
+        <img class="shot-dark" src="/img/app-dark.png" alt="" width="2560" height="1600" loading="lazy" decoding="async">
+      </div>
+      <div class="s-keys"><span class="kc">Ctrl</span><span class="kc">Shift</span><span class="kc">Space</span></div>
+      <div class="win s-todo">
+        <div class="win-bar"><span class="tab">Today</span><span class="ctl"><i></i><i></i><i></i></span></div>
+        <div class="s-pad">
+          <ul class="checks">
+            <li class="done"><i class="box"><svg><use href="#i-check"/></svg></i><span>Book the train</span></li>
+            <li><i class="box"></i><span>Call Maa</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="s-day"><b>26</b><span>Thu</span><small>Train to Goa, 6:40</small></div>
+      <div class="s-pic"><small>Office-5G</small>mango-lassi-42</div>
+      <div class="icon s-file2"><svg><use href="#i-bigfile"/></svg><span>Gift ideas.md</span></div>
+    </div>
+
+    <div class="hero-mid">
+      <h1 id="h1">Plico</h1>
+      <p class="tagline">Catch a thought before it's <em>gone.</em></p>
+      <p class="sub">A fast, private notes app for Windows.</p>
+      <div class="cta">
+        <div>
+          <a class="btn" href="/download"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Windows</a>
+          <small>Free while in testing. Windows 10 and 11.</small>
+        </div>
+        <div class="js-on">
+          <button class="btn btn-quiet" type="button" id="tryBtn">Try it right here</button>
+          <small class="on-keys">or press <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd></small>
+          <small class="on-touch">It works on this page.</small>
+        </div>
+      </div>
+      <p class="phone-only">Plico is for Windows laptops and desktops.</p>
+    </div>
+
+    <div class="win stage" data-ui>
+      <div class="win-bar"><span class="tab">Getting to Palolem</span><span class="ctl"><i></i><i></i><i></i></span></div>
+      <div class="stage-in">
+        <div class="page" aria-hidden="true">
+          <p class="meta">A travel blog, read on a Tuesday night</p>
+          <p class="h">Getting to Palolem without a car</p>
+          <p>The easiest way down is the early train to Canacona. It leaves at 6:40 am from platform 4, so book the night before and keep the ticket on your phone.</p>
+          <p>From the station it's a short ride to the beach. Scooters can be rented near the main road, and most shacks take cash only, so carry some.</p>
+          <p>Bring a power bank. The beach has no shade after noon, so sunscreen and a hat matter more than anything else in the bag.</p>
+          <p>If you stay past sunset, the last bus back leaves from the main road at eight. After that it is autos only, and they charge double.</p>
+        </div>
+        <form class="qn" data-qn action="#top" autocomplete="off" aria-label="Quick note box, a working sample">
+          <div class="qn-in">
+            <div class="qn-head">
+              <b>Quick note</b>
+              <div class="qn-tabs" role="group" aria-label="Where the note goes">
+                <button type="button" data-mode="new" aria-pressed="true">New note</button>
+                <button type="button" data-mode="add" aria-pressed="false">Add to a note</button>
+              </div>
+            </div>
+            <div class="qn-new">
+              <input class="qn-title" placeholder="Title (optional)" aria-label="Title, optional" maxlength="80">
+            </div>
+            <div class="qn-add" hidden>
+              <div class="qn-pick">
+                <input class="qn-find" type="search" placeholder="Find a note" aria-label="Find a note to add to" maxlength="80">
+                <ul class="qn-list"></ul>
+              </div>
+              <p class="qn-picked" hidden>Adding to <b></b><button type="button">Change</button></p>
+            </div>
+            <textarea class="qn-body" rows="3" placeholder="A thought, a link, a list" aria-label="Note" maxlength="2000"></textarea>
+            <div class="qn-foot">
+              <span><kbd>Enter</kbd> Save</span>
+              <span><kbd>Shift</kbd><kbd>Enter</kbd> New line</span>
+              <span class="qn-esc"><kbd>Esc</kbd> Close</span>
+              <button class="qn-save" type="submit">Save</button>
+            </div>
+          </div>
+          <p class="qn-toast" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="taskbar" aria-hidden="true"><i></i><i></i><i></i><span class="tray"><img src="/icon.svg" alt="" width="18" height="18">16:40</span></div>
+    </div>
+    <ol class="three-steps">
+      <li><b>1</b><span>Press <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd> in any app</span></li>
+      <li><b>2</b><span>Type</span></li>
+      <li><b>3</b><span>Press <kbd>Enter</kbd>. It folds away, saved.</span></li>
+    </ol>
+  </section>
+
+  <!-- 2. the features: a few words, one window each -->
+  <div class="rows" id="features">
+    <section class="row" id="find" aria-labelledby="find-h">
+      <div class="row-copy">
+        <p class="chip"><kbd>Ctrl</kbd><kbd>K</kbd></p>
+        <h2 id="find-h">Find it by any word.</h2>
+        <p>Search reads every note as you type. Even the words inside your screenshots.</p>
+      </div>
+      <div class="win" data-ui>
+        <div class="win-bar"><span class="tab">Sample notes</span><span class="ctl"><i></i><i></i><i></i></span></div>
+        <div class="pad">
+          <div class="searchbar">
+            <svg aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="q" type="search" placeholder="Search the sample notes" autocomplete="off" spellcheck="false" aria-label="Search the sample notes" maxlength="60">
+          </div>
+          <div class="tries js-on">
+            <span>Try</span>
+            <button type="button" data-q="tickets">tickets</button>
+            <button type="button" data-q="office-5g">office-5g</button>
+            <button type="button" data-q="#travel">#travel</button>
+            <button type="button" data-q="maa">maa</button>
+            <span class="count" id="count" role="status" aria-live="polite"></span>
+          </div>
+          <ul class="wall" id="wall">
+            <li class="card"><p class="t"><svg class="pin" aria-hidden="true"><use href="#i-pin"/></svg><span>Goa trip</span></p><p class="b">Train leaves Thursday 6:40 am. Tickets are in the email from IRCTC.</p><p class="tags">#travel</p></li>
+            <li class="card" data-ocr="Office-5G password mango-lassi-42"><p class="t"><span>Wifi at the office</span></p><p class="b">On the sticker behind reception.</p><div class="pic" aria-label="A picture in the note: a sticker that reads Office-5G, password mango-lassi-42"><small>Office-5G</small><span>mango-lassi-42</span></div><p class="in-pic" hidden><svg aria-hidden="true"><use href="#i-pic"/></svg>Found in a picture</p></li>
+            <li class="card"><p class="t"><span>Gift ideas</span></p><p class="b">Maa: a good pressure cooker. Arjun: headphones.</p></li>
+            <li class="card" data-ocr="Admit two 2 tickets Row F Gate 3 Saturday 7:30 pm"><p class="t"><span>Concert on Saturday</span></p><p class="b">Doors open at 7.</p><div class="pic" aria-label="A picture in the note: a ticket that reads Admit two, 2 tickets, Row F, Gate 3"><small>Admit two</small><span>2 tickets, Row F</span></div><p class="in-pic" hidden><svg aria-hidden="true"><use href="#i-pic"/></svg>Found in a picture</p></li>
+            <li class="card"><p class="t"><span>Groceries</span></p><p class="b">Milk, eggs, coffee beans, basmati rice.</p></li>
+            <li class="card"><p class="t"><span>Call Maa</span></p><p class="b">Sunday morning. Ask for her dal recipe.</p></li>
+            <li class="card"><p class="t"><span>Hampi in January</span></p><p class="b">Night bus from Bengaluru, two nights.</p><p class="tags">#travel</p></li>
+            <li class="card"><p class="t"><span>Reading list</span></p><p class="b">Piranesi, The Overstory, Klara and the Sun.</p></li>
+          </ul>
+          <p class="none" id="none" hidden>Nothing in the sample notes matches that.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="row flip" id="files" aria-labelledby="files-h">
+      <div class="row-copy">
+        <p class="chip">.md</p>
+        <h2 id="files-h">It's just a file.</h2>
+        <p>Every note is a plain Markdown file in <span class="path">Documents\Plico</span>. Notepad opens it. So does any other notes app.</p>
+      </div>
+      <div class="win notewin" id="noteWin" data-ui>
+        <div class="win-bar">
+          <span class="tab" id="noteTab">Goa trip</span>
+          <div class="seg js-on" role="group" aria-label="How to show the note">
+            <button type="button" data-view="plico" aria-pressed="true">In Plico</button>
+            <button type="button" data-view="notepad" aria-pressed="false">In Notepad</button>
+          </div>
+        </div>
+        <div class="layers">
+          <div class="layer rendered">
+            <p class="n-h1">Goa trip</p>
+            <p>Train leaves Thursday 6:40 am from platform 4.</p>
+            <p class="n-h2">Pack</p>
+            <ul class="checks">
+              <li class="done"><i class="box"><svg aria-hidden="true"><use href="#i-check"/></svg></i><span>Charger and power bank</span></li>
+              <li class="done"><i class="box"><svg aria-hidden="true"><use href="#i-check"/></svg></i><span>Sunscreen</span></li>
+              <li><i class="box"></i><span>Swimming goggles</span></li>
+            </ul>
+            <p>Ask Riya about the <mark>scooter rental</mark> she used last year.</p>
+            <p class="n-tag">#travel</p>
+          </div>
+          <pre class="layer raw"><span class="mk">#</span> Goa trip
+
+Train leaves Thursday 6:40 am from platform 4.
+
+<span class="mk">##</span> Pack
+
+<span class="mk">- [x]</span> Charger and power bank
+<span class="mk">- [x]</span> Sunscreen
+<span class="mk">- [ ]</span> Swimming goggles
+
+Ask Riya about the <span class="mk">&lt;mark&gt;</span>scooter rental<span class="mk">&lt;/mark&gt;</span> she used last year.
+
+#travel</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="row" id="private" aria-labelledby="private-h">
+      <div class="row-copy">
+        <p class="chip">No account</p>
+        <h2 id="private-h">Private. Check it yourself.</h2>
+        <p>No cloud, no sign-up, no tracking. Watch Plico with any firewall, and this list is all you'll see.</p>
+      </div>
+      <div class="win" data-ui>
+        <div class="win-bar"><span class="tab">Exactly what goes online</span><span class="ctl"><i></i><i></i><i></i></span></div>
+        <ul class="net">
+          <li><div><b>Your notes</b><span class="never">Never</span></div><p>Not to me, not to a cloud, not to anyone.</p></li>
+          <li><div><b>Update checks</b><span>On start, then every six hours</span></div><p>Asks GitHub if a new version exists. GitHub sees your IP address, as with any download. Installs only after you say yes.</p></li>
+          <li><div><b>Link titles</b><span>When you paste a link</span></div><p>Visits that one page to read its title. You can turn this off in Settings.</p></li>
+          <li><div><b>Licence activation</b><span>Planned, once</span></div><p>One check of your licence key when paid licences launch. Then fully offline.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="row flip" id="locked" aria-labelledby="lock-h">
+      <div class="row-copy">
+        <p class="chip">AES-256</p>
+        <h2 id="lock-h">Some notes are nobody's business.</h2>
+        <p>The Locked folder is encrypted on your laptop. Your password or your security question opens it.</p>
+        <p class="fine">Forget both, and nobody can recover those notes. Not even me.</p>
+      </div>
+      <div class="win vault" id="vault" data-ui>
+        <div class="win-bar"><span class="tab"><svg aria-hidden="true"><use href="#i-lock"/></svg>Locked</span><span class="state" id="vaultState">Sample notes</span></div>
+        <pre class="cipher" id="cipher">Bank locker
+Number 114, key is with Papa.
+
+Diwali surprise
+Flight for Maa and Papa, lands on the 6th.
+
+Salary talk
+Ask for the review in January, not March.</pre>
+        <form class="unlock js-on" id="unlockForm" action="#locked">
+          <label for="pw">A sample folder. Type any word to open it.</label>
+          <div class="unlock-row">
+            <input id="pw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Any word" maxlength="40">
+            <button class="btn btn-small" type="submit" id="unlockBtn">Unlock</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="row" id="versions" aria-labelledby="ver-h">
+      <div class="row-copy">
+        <p class="chip">Undo</p>
+        <h2 id="ver-h">Every note remembers.</h2>
+        <p>Earlier versions stay on your laptop, ready to restore. Deleted notes wait 30 days.</p>
+      </div>
+      <div class="win ver" data-ui>
+        <div class="win-bar"><span class="tab">Saved <b id="verWhen">20 Nov, 16:39</b></span><span class="restore">Restore</span></div>
+        <div class="ver-body" id="verBody">
+          <p class="n-h1">Goa trip</p>
+          <p>Train leaves Thursday 6:40 am from platform 4. Tickets are in the email from IRCTC.</p>
+          <p class="n-h2">Pack</p>
+          <ul class="checks">
+            <li class="done"><i class="box"><svg aria-hidden="true"><use href="#i-check"/></svg></i><span>Charger and power bank</span></li>
+            <li class="done"><i class="box"><svg aria-hidden="true"><use href="#i-check"/></svg></i><span>Sunscreen</span></li>
+            <li><i class="box"></i><span>Swimming goggles</span></li>
+            <li><i class="box"></i><span>Cash for the shack near Palolem</span></li>
+          </ul>
+        </div>
+        <div class="scrub js-on">
+          <input id="verRange" type="range" min="0" max="4" step="1" value="4" aria-label="Choose a version of the note">
+          <div class="ticks" aria-hidden="true"><span>18 Nov</span><span>19 Nov</span><span>20 Nov</span><span>15:03</span><span>16:39</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="row flip" id="small" aria-labelledby="small-h">
+      <div class="row-copy">
+        <p class="chip">New in 1.1.0</p>
+        <h2 id="small-h">And the small things.</h2>
+        <p>Sums that answer themselves, a To-do list for today, a calendar. All three work here.</p>
+      </div>
+      <div class="pile" data-ui>
+        <div class="win p-sum">
+          <div class="win-bar"><span class="tab">Sums as you type</span><span class="ctl"><i></i><i></i><i></i></span></div>
+          <div class="pad">
+            <div class="sum">
+              <label class="sr" for="sumIn">Type a sum ending with an equals sign</label>
+              <input id="sumIn" value="250+100=" autocomplete="off" spellcheck="false" maxlength="60">
+              <output id="sumOut" for="sumIn">350</output>
+            </div>
+            <div class="chips js-on">
+              <button type="button" data-sum="(450+80)×2=">(450+80)×2=</button>
+              <button type="button" data-sum="899-15%=">899-15%=</button>
+              <button type="button" data-sum="25/11/2026=">25/11/2026=</button>
+            </div>
+            <p class="tile-note" id="sumNote">Works with + - × ÷, brackets and percentages.</p>
+          </div>
+        </div>
+        <div class="win p-todo">
+          <div class="win-bar"><span class="tab">To-do</span><span class="state" id="todoLeft">2 left today.</span></div>
+          <div class="pad">
+            <form class="todo-add js-on" id="todoForm" action="#small">
+              <label class="sr" for="todoIn">Add a task</label>
+              <input id="todoIn" placeholder="Add a task, press Enter" autocomplete="off" maxlength="60">
+            </form>
+            <ul class="todo" id="todo">
+              <li><label><input type="checkbox" checked><span>Book the train</span></label></li>
+              <li><label><input type="checkbox"><span>Pick up the cake by 5</span></label></li>
+              <li><label><input type="checkbox"><span>Call Maa</span></label></li>
+            </ul>
+          </div>
+        </div>
+        <div class="win p-cal">
+          <div class="win-bar"><span class="tab">November 2026</span><span class="ctl"><i></i><i></i><i></i></span></div>
+          <div class="pad">
+            <div class="cal js-on">
+              <div class="cal-dow" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+              <div class="cal-grid" id="calGrid"></div>
+            </div>
+            <form class="todo-add js-on" id="calForm" action="#small">
+              <label class="sr" for="calIn" id="calLabel">Add an event on 26 November</label>
+              <input id="calIn" placeholder="Add an event on 26 Nov" autocomplete="off" maxlength="40">
+            </form>
+            <ul class="upcoming" id="upcoming">
+              <li><i class="c-red"></i><b>26 Nov</b>Train to Goa, 6:40 am</li>
+              <li><i class="c-blue"></i><b>28 Nov</b>Concert, doors at 7</li>
+              <li><i class="c-green"></i><b>30 Nov</b>Rent reminder</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="row" id="look" aria-labelledby="look-h">
+      <div class="row-copy">
+        <p class="chip">Yours</p>
+        <h2 id="look-h">Make it look like yours.</h2>
+        <p>Light or dark, five accents, six styles for the selected note. <span class="js-on">Try them. This page changes with you.</span></p>
+      </div>
+      <div class="win" data-ui>
+        <div class="win-bar"><span class="tab">Appearance</span><span class="ctl"><i></i><i></i><i></i></span></div>
+        <div class="look-in">
+          <div class="pickers js-on">
+            <div class="pick">
+              <span class="pick-l" id="pl-theme">Theme</span>
+              <div class="seg" role="group" aria-labelledby="pl-theme">
+                <button type="button" data-theme-set="light">Light</button>
+                <button type="button" data-theme-set="dark">Dark</button>
+              </div>
+            </div>
+            <div class="pick">
+              <span class="pick-l" id="pl-accent">Accent</span>
+              <div class="swatches" role="group" aria-labelledby="pl-accent">
+                <button type="button" data-accent-set="terracotta"><i class="sw-terracotta"></i>Terracotta</button>
+                <button type="button" data-accent-set="gold"><i class="sw-gold"></i>Gold</button>
+                <button type="button" data-accent-set="ink"><i class="sw-ink"></i>Ink blue</button>
+                <button type="button" data-accent-set="moss"><i class="sw-moss"></i>Moss</button>
+                <button type="button" data-accent-set="cognac"><i class="sw-cognac"></i>Cognac</button>
+              </div>
+            </div>
+            <div class="pick">
+              <span class="pick-l" id="pl-style">Selected note</span>
+              <div class="seg" role="group" aria-labelledby="pl-style" id="stylePick">
+                <button type="button" data-style="glass" aria-pressed="true">Liquid glass</button>
+                <button type="button" data-style="contour" aria-pressed="false">Contour lines</button>
+                <button type="button" data-style="ribbon" aria-pressed="false">Silk ribbon</button>
+                <button type="button" data-style="press" aria-pressed="false">Letterpress</button>
+                <button type="button" data-style="wash" aria-pressed="false">Ink wash</button>
+                <button type="button" data-style="none" aria-pressed="false">None</button>
+              </div>
+            </div>
+          </div>
+          <ul class="mini-list" id="miniList" data-style="glass" aria-label="A sketch of the note list">
+            <li class="mini-sel" id="miniSel" aria-hidden="true"></li>
+            <li><button type="button" aria-pressed="true"><b>Goa trip</b><span>16:39 · Train leaves Thursday</span></button></li>
+            <li><button type="button" aria-pressed="false"><b>Reading list</b><span>14:03 · Piranesi, The Overstory</span></button></li>
+            <li><button type="button" aria-pressed="false"><b>Groceries</b><span>19 Nov · Milk, eggs, coffee</span></button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. the real app -->
+  <section class="real" aria-labelledby="real-h">
+    <p class="label">The app</p>
+    <h2 id="real-h">And a full editor, for when a thought grows.</h2>
+    <div class="win shot">
+      <img class="shot-light" src="/img/app-light.png" alt="Plico in the light theme. A sidebar with folders and tags, the list of notes grouped by date, and the Goa trip note open with a checklist, a highlighted phrase and a link card." width="2560" height="1600" loading="lazy" decoding="async">
+      <img class="shot-dark" src="/img/app-dark.png" alt="Plico in the dark theme. A sidebar with folders and tags, the list of notes grouped by date, and the Goa trip note open with a checklist, a highlighted phrase and a link card." width="2560" height="1600" loading="lazy" decoding="async">
+    </div>
+    <ul class="all">
+      <li>Headings, lists, checklists</li>
+      <li>Tables with totals</li>
+      <li>Pictures and link cards</li>
+      <li>Links between notes</li>
+      <li>Tags and folders</li>
+      <li>Pinned notes</li>
+      <li>Text colours and highlights</li>
+      <li>Note backgrounds</li>
+      <li>Focus mode</li>
+      <li>Print or save as PDF</li>
+      <li>Export everything as a .zip</li>
+      <li>Works with OneDrive</li>
+      <li>Lives in the tray</li>
+      <li>Opens in about 0.8 seconds</li>
+      <li>About 5 MB installed</li>
+      <li>Updates itself, after asking</li>
+    </ul>
+    <p class="nothing">Everything it does, and nothing else. No databases, no plugins, no setup, no AI.</p>
+    <details class="keys-table">
+      <summary>All the keyboard shortcuts<i aria-hidden="true"></i></summary>
+      <table>
+        <thead><tr><th scope="col">Keys</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd></td><td>Quick note, from any app (you can change it)</td></tr>
+          <tr><td><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></td><td>Open Plico, from any app (you can change it)</td></tr>
+          <tr><td><kbd>Ctrl</kbd><kbd>N</kbd></td><td>New note</td></tr>
+          <tr><td><kbd>Ctrl</kbd><kbd>K</kbd></td><td>Search</td></tr>
+          <tr><td><kbd>Ctrl</kbd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Heading 1, 2 or 3</td></tr>
+          <tr><td><kbd>Ctrl</kbd><kbd>0</kbd></td><td>Body text</td></tr>
+          <tr><td><kbd>Ctrl</kbd><kbd>B</kbd> <kbd>I</kbd> <kbd>U</kbd></td><td>Bold, italic, underline</td></tr>
+          <tr><td><kbd>Ctrl</kbd><kbd>P</kbd></td><td>Print or save as PDF</td></tr>
+          <tr><td><kbd>Ctrl</kbd><kbd>.</kbd></td><td>Focus mode</td></tr>
+          <tr><td><kbd>Ctrl</kbd><kbd>\</kbd></td><td>Show or hide the sidebar</td></tr>
+          <tr><td><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>C</kbd></td><td>Calendar beside the note</td></tr>
+          <tr><td><kbd>[[</kbd></td><td>Link to another note</td></tr>
+          <tr><td><kbd>/</kbd></td><td>Block menu</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </section>
+
+  <!-- 4. a note from the maker -->
+  <section class="maker" id="feedback" aria-labelledby="maker-h">
+    <p class="label">Who makes it</p>
+    <div class="win letter">
+      <div class="win-bar"><span class="tab">A note from the maker.md</span><span class="ctl"><i></i><i></i><i></i></span></div>
+      <div class="letter-in">
+        <h2 id="maker-h">Let's make the best simple notes app, together.</h2>
+        <p>Plico is made by one person. <mark>I read every message.</mark></p>
+        <p>I change what people ask for, when it fits. Plico stays small and fast, so not every idea goes in.</p>
+        <p>Next, planned: an Android app.</p>
+        <div class="letter-foot">
+          <a class="btn" href="mailto:plico.notes@gmail.com">Tell me what you'd change</a>
+          <a class="link" href="/changelog">What changed in each version</a>
+          <span class="sign" aria-hidden="true">Plico</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. the price -->
+  <section class="price deep" id="price" aria-labelledby="price-h">
+    <p class="label">Price</p>
+    <h2 id="price-h">Free while it's in testing.</h2>
+    <div class="plans">
+      <div class="plan now">
+        <p class="plan-when">Today</p>
+        <p class="plan-price">Free</p>
+        <ul>
+          <li>The whole app</li>
+          <li>Any number of computers</li>
+          <li>Windows 10 and 11, about 2.5 MB</li>
+        </ul>
+        <a class="btn" href="/download"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Windows</a>
+      </div>
+      <div class="plan later">
+        <p class="plan-when">Later, planned</p>
+        <p class="plan-price"><span data-price>$4.99</span> <small>once</small></p>
+        <ul>
+          <li>Buy once, yours forever</li>
+          <li>No subscription, no ads</li>
+          <li>Up to 3 computers</li>
+        </ul>
+        <button class="btn" id="buyBtn" type="button" disabled aria-describedby="buyNote">Buy for <span data-price>$4.99</span></button>
+        <p class="plan-note" id="buyNote">Buying opens when testing ends.</p>
+      </div>
+    </div>
+    <p class="price-fine"><span data-where>Prices are set for each country.</span> The number is a plan, not final. On the Microsoft Store it will cost a little more: same app, the Store price covers Microsoft's fee.</p>
+    <p class="price-fine">Plico is made by one person, and the price is what will keep it improving. Copies from other places won't get updates and may have been changed by someone. The only safe place to get Plico is the Download button on this website.</p>
+  </section>
+
+  <!-- 6. questions -->
+  <section class="faq" id="questions" aria-labelledby="faq-h">
+    <p class="label">Questions</p>
+    <h2 id="faq-h">Questions, answered.</h2>
+    <div class="faq-list">
+      <details open><summary>Is it free?<i aria-hidden="true"></i></summary><p>Yes, while it's in testing. Later the plan is a one-time price for your country. Buy once, keep it forever, no subscription. You'll see the price before you're asked to pay.</p></details>
+      <details><summary>How many computers can I use it on?<i aria-hidden="true"></i></summary><p>Up to 3 with one purchase, once paid licences launch. There is no limit during testing.</p></details>
+      <details><summary>Where are my notes kept?<i aria-hidden="true"></i></summary><p>In Documents\Plico on your laptop, one Markdown file per note, with pictures in an images folder next to them. Nothing is uploaded.</p></details>
+      <details><summary>What if I lose my laptop?<i aria-hidden="true"></i></summary><p>Your notes go with it, because they only live there. Let OneDrive back up your Documents folder, or copy Documents\Plico to a drive now and then. In Settings, Export all notes makes a .zip of everything.</p></details>
+      <details><summary>Do I need the internet?<i aria-hidden="true"></i></summary><p>No. Plico goes online only for update checks and link titles (which you can turn off), and, once paid licences launch, once to unlock the app.</p></details>
+      <details><summary>Can I open my notes in Obsidian or another app?<i aria-hidden="true"></i></summary><p>Yes. They are Markdown files, and [[links]] between notes use the same format as Obsidian.</p></details>
+      <details><summary>Does it work with OneDrive?<i aria-hidden="true"></i></summary><p>Yes. Your notes are files, so OneDrive can back up the folder, and Plico notices changes made to the files by other apps. Plico has no sync of its own yet.</p></details>
+      <details><summary>Can I change the shortcut?<i aria-hidden="true"></i></summary><p>Yes, in Settings. Both Ctrl+Shift+Space (quick note) and Ctrl+Alt+P (open Plico) can be changed.</p></details>
+      <details><summary>Is Plico open source?<i aria-hidden="true"></i></summary><p>No, and the code won't be public. The privacy promise doesn't depend on reading code: Plico sends no note data, and you can confirm it with a firewall.</p></details>
+      <details><summary>Is there a phone app?<i aria-hidden="true"></i></summary><p>Not yet. Android is next.</p></details>
+      <details><summary>Windows says "unknown publisher". Is it safe?<i aria-hidden="true"></i></summary><p>The installer isn't signed with a paid certificate yet, so SmartScreen warns about it. Click More info, then Run anyway. Only get Plico from this website's Download button.</p></details>
+      <details><summary>Can I ask for a feature?<i aria-hidden="true"></i></summary><p>Yes. Email <a class="link" href="mailto:plico.notes@gmail.com">plico.notes@gmail.com</a>.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="end-cols">
+    <div>
+      <b>Plico</b>
+      <a href="/download">Download for Windows</a>
+      <a href="#features">Features</a>
+      <a href="#price">Price</a>
+    </div>
+    <div>
+      <b>More</b>
+      <a href="/changelog">Changelog</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </div>
+    <div>
+      <b>Say hello</b>
+      <a href="mailto:plico.notes@gmail.com">plico.notes@gmail.com</a>
+    </div>
+    <p>Your notes never leave your laptop. No account, no cloud, no tracking.</p>
+  </div>
+  <p class="end-word" aria-hidden="true">Plico</p>
+  <p class="end-copy">&copy; 2026 Plico</p>
+</footer>
+
+<!-- the live quick note: Ctrl+Shift+Space anywhere on this page. The box is cloned from the hero by quicknote.js -->
+<div class="overlay" id="overlay" hidden></div>
+<button class="drawer-btn" id="drawerBtn" type="button" aria-expanded="false" aria-controls="drawer" hidden>Your notes <b id="drawerCount">0</b></button>
+<aside class="drawer" id="drawer" aria-label="Notes you wrote on this page" hidden>
+  <header><b>Documents\Plico</b><button type="button" id="drawerClose">Close</button></header>
+  <p>Notes you wrote on this page. They stay in this browser and go nowhere. In the app, each one is a real file.</p>
+  <ol id="drawerList"></ol>
+  <button type="button" class="drawer-clear" id="drawerClear">Delete these notes</button>
+</aside>
+
+<script src="/main.js" defer></script>
+<script src="/quicknote.js" defer></script>
+<script src="/demos.js" defer></script>
+<script src="/extras.js" defer></script>
+<script src="/download-note.js" defer></script>
+</body>
+</html>
